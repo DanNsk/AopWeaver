@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aop.Attributes\Aop.Attributes.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\Aop.Runtime\Aop.Runtime.csproj" />
+  </ItemGroup>
+
+  <Target Name="RunILWeaver" AfterTargets="AfterBuild">
+    <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)\..\Aop.Weaver\Aop.Weaver.csproj&quot; &quot;$(TargetPath)&quot;" />
+  </Target>
+
+</Project>
